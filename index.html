@@ -2,11 +2,17 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Pendaftaran Santa Claus Coming Home - IKB Kanibararuko</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
+    html, body {
+      overflow-x: hidden;
+    }
+    input, textarea, select {
+      font-size: 16px !important;
+    }
     @media print {
       body * { visibility: hidden; }
       #area-cetak, #area-cetak * { visibility: visible; }
@@ -16,256 +22,373 @@
         top: 0;
         width: 100%;
         border: 2px solid #1e3a8a;
-        padding: 20px;
+        padding: 16px;
       }
       .no-print { display: none !important; }
     }
   </style>
 </head>
-<body class="bg-slate-100 text-slate-800 font-sans min-h-screen">
+<body class="bg-slate-200 text-slate-800 font-sans min-h-screen flex justify-center">
 
-  <!-- HEADER BANNER -->
-  <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-red-700 text-white py-6 px-4 shadow-lg no-print">
-    <div class="max-w-2xl mx-auto text-center">
-      <p class="text-xs uppercase tracking-widest text-amber-300 font-semibold">Ikatan Keluarga Besar Kanibararuko</p>
-      <h1 class="text-2xl md:text-3xl font-extrabold mt-1">🎅 Santa Claus Coming Home</h1>
-      <p class="text-sm italic text-blue-100 mt-1">"Merayakan Natal lebih dekat Bersama Keluarga"</p>
-      <div class="mt-3 inline-block bg-white/15 backdrop-blur-sm px-3 py-1 rounded-full text-xs">
-        Kunjungan: <strong>4, 5 & 6 Desember 2026</strong> • Pendaftaran s/d 2 Des 2026
+  <!-- FRAME POTRET SMARTPHONE -->
+  <div class="w-full max-w-[430px] bg-slate-100 min-h-screen shadow-2xl flex flex-col">
+
+    <!-- HEADER BANNER -->
+    <header class="bg-gradient-to-r from-blue-900 via-blue-800 to-red-700 text-white py-5 px-4 text-center shadow no-print">
+      <p class="text-[11px] uppercase tracking-wider text-amber-300 font-bold">Ikatan Keluarga Besar Kanibararuko</p>
+      <h1 class="text-xl font-extrabold mt-1 leading-snug">🎅 Santa Claus Coming Home</h1>
+      <p class="text-xs italic text-blue-100 mt-0.5">"Merayakan Natal lebih dekat Bersama Keluarga"</p>
+      <div class="mt-2.5 inline-block bg-white/15 px-3 py-1 rounded-full text-[11px] leading-tight">
+        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Tutup: <strong>2 Des 2026</strong>
       </div>
-    </div>
-  </header>
+    </header>
 
-  <main class="max-w-2xl mx-auto p-4 pb-16">
+    <main class="p-3.5 pb-12 flex-1">
 
-    <!-- NAVIGASI TAB -->
-    <div class="flex bg-white rounded-xl p-1 shadow-sm mb-5 no-print">
-      <button onclick="switchTab('form')" id="tab-form" class="flex-1 py-2.5 text-sm font-bold rounded-lg bg-blue-900 text-white transition">
-        1. Formulir Pendaftaran
-      </button>
-      <button onclick="switchTab('status')" id="tab-status" class="flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition">
-        2. Tagihan & Cetak Bukti
-      </button>
-    </div>
-
-    <!-- VIEW 1: FORMULIR PENDAFTARAN -->
-    <section id="view-form" class="bg-white rounded-2xl shadow-md p-6 border border-slate-200">
-      <div class="bg-amber-50 border-l-4 border-amber-500 p-3.5 rounded-r-lg mb-5 text-xs text-amber-900 space-y-1">
-        <p class="font-bold text-sm">Informasi Biaya & Ketentuan:</p>
-        <p>• Biaya Pendaftaran (29 Nov – 2 Des 2026): <strong>Rp 150.000 / Peserta</strong> (nominal pas)</p>
-        <p>• Fasilitas: Snack, Suvenir, & Foto Bersama Santa Claus dan Tim.</p>
-        <p>• <strong>Catatan:</strong> Hadiah disiapkan pendaftar dan diserahkan maksimal <strong>H-5</strong>.</p>
-      </div>
-
-      <form id="santaForm" class="space-y-4">
-        <div>
-          <label class="block text-sm font-semibold mb-1">Nama Orang Tua / Penanggung Jawab *</label>
-          <input type="text" id="namaPendaftar" required placeholder="Contoh: Bpk. Markus / Ibu Sarah"
-            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Nomor WhatsApp Aktif *</label>
-            <input type="tel" id="noWa" required placeholder="0812xxxxxxxx"
-              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Jumlah Peserta (Anak) *</label>
-            <input type="number" id="jumlahPeserta" min="1" max="20" value="1" required
-              class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold mb-1">Nama Lengkap Peserta (Pisahkan dengan koma jika &gt;1) *</label>
-          <input type="text" id="namaPeserta" required placeholder="Contoh: Gabriel, Gloria"
-            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
-        </div>
-
-        <div>
-          <label class="block text-sm font-semibold mb-1">Alamat Lengkap Kunjungan Santa *</label>
-          <textarea id="alamat" rows="2" required placeholder="Nama jalan, nomor rumah, patokan wilayah..."
-            class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none"></textarea>
-        </div>
-
-        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex justify-between items-center">
-          <span class="text-sm font-medium text-slate-600">Total Tagihan (Pas):</span>
-          <span id="estimasiHarga" class="text-lg font-extrabold text-blue-900">Rp 150.000</span>
-        </div>
-
-        <button type="submit" id="btnSubmit"
-          class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-md transition">
-          Buat Tagihan Pembayaran →
+      <!-- NAVIGASI TAB -->
+      <div class="grid grid-cols-2 gap-1.5 bg-white rounded-xl p-1 shadow-sm mb-4 no-print">
+        <button type="button" onclick="switchTab('form')" id="tab-form"
+          class="py-2.5 px-2 text-xs font-bold rounded-lg bg-blue-900 text-white transition leading-tight">
+          1. Formulir Daftar
         </button>
-      </form>
-    </section>
-
-    <!-- VIEW 2: KARTU TAGIHAN & STATUS REALTIME -->
-    <section id="view-status" class="hidden space-y-5">
-
-      <!-- Pencarian Manual -->
-      <div class="bg-white rounded-2xl shadow-sm p-4 border border-slate-200 no-print">
-        <label class="block text-xs font-semibold text-slate-500 mb-1.5">Cek tagihan atau cetak bukti dengan ID Pendaftaran / No. WhatsApp:</label>
-        <div class="flex gap-2">
-          <input type="text" id="inputCari" placeholder="Contoh: KBK-001 atau 0812xxxx"
-            class="flex-1 border border-slate-300 rounded-xl px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-800" />
-          <button onclick="cariManual()" class="bg-blue-900 text-white px-4 py-2 rounded-xl text-sm font-semibold hover:bg-blue-800">
-            Cek
-          </button>
-        </div>
+        <button type="button" onclick="switchTab('status')" id="tab-status"
+          class="py-2.5 px-2 text-xs font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition leading-tight">
+          2. Tagihan &amp; Cetak
+        </button>
       </div>
 
-      <!-- KARTU TAGIHAN & BUKTI CETAK -->
-      <div id="kartu-pendaftaran" class="hidden bg-white rounded-2xl shadow-md p-6 border border-slate-200">
+      <!-- VIEW 1: FORMULIR PENDAFTARAN -->
+      <section id="view-form" class="bg-white rounded-2xl shadow-md p-4 border border-slate-200">
+        <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg mb-4 text-xs text-amber-900 space-y-1">
+          <p class="font-bold text-xs">Biaya &amp; Ketentuan:</p>
+          <p>• Biaya: <strong>Rp 150.000 / Peserta</strong> (nominal pas)</p>
+          <p>• Fasilitas: Snack, Suvenir &amp; Foto Bersama Santa</p>
+          <p>• Hadiah disiapkan pendaftar &amp; diserahkan maks. <strong>H-5</strong></p>
+        </div>
 
-        <!-- KARTU TAGIHAN SEBELUM LUNAS -->
-        <div id="banner-pending" class="bg-blue-50 border border-blue-200 rounded-xl p-4 mb-5 no-print">
-          <div class="flex items-center justify-between gap-2 pb-3 border-b border-blue-200/70">
-            <div class="flex items-center gap-2.5">
-              <span class="relative flex h-3 w-3">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
-              </span>
-              <span class="text-xs font-bold text-blue-950 uppercase tracking-wide">Kartu Tagihan Pendaftaran</span>
-            </div>
-            <span class="text-[11px] bg-amber-100 text-amber-800 font-semibold px-2.5 py-0.5 rounded-full">
-              Menunggu Konfirm Panitia
-            </span>
+        <form id="santaForm" class="space-y-3.5">
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-700">Nama Orang Tua / Penanggung Jawab *</label>
+            <input type="text" id="namaPendaftar" required placeholder="Contoh: Bpk. Markus / Ibu Sarah"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
           </div>
 
-          <div class="mt-3.5 bg-white p-4 rounded-xl border border-blue-100 space-y-3 text-sm">
-            <div class="flex justify-between items-center">
-              <span class="text-xs text-slate-500">ID Pendaftaran</span>
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-700">Nomor WhatsApp Aktif *</label>
+            <input type="tel" id="noWa" required placeholder="0812xxxxxxxx"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-700">Jumlah Peserta (Anak) *</label>
+            <input type="number" id="jumlahPeserta" min="1" max="20" value="1" required
+              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-700">Nama Lengkap Peserta (Pisahkan koma jika &gt;1) *</label>
+            <input type="text" id="namaPeserta" required placeholder="Contoh: Gabriel, Gloria"
+              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-700">Alamat Lengkap Kunjungan Santa *</label>
+            <textarea id="alamat" rows="2" required placeholder="Nama jalan, nomor rumah, patokan..."
+              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none"></textarea>
+          </div>
+
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+            <span class="text-xs font-semibold text-slate-600">Total Tagihan (Pas):</span>
+            <span id="estimasiHarga" class="text-base font-extrabold text-blue-900">Rp 150.000</span>
+          </div>
+
+          <button type="submit" id="btnSubmit"
+            class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm">
+            Buat Tagihan Pembayaran →
+          </button>
+        </form>
+      </section>
+
+      <!-- VIEW 2: KARTU TAGIHAN, UPLOAD BUKTI & CETAK -->
+      <section id="view-status" class="hidden space-y-4">
+
+        <!-- Pencarian Manual -->
+        <div class="bg-white rounded-2xl shadow-sm p-3.5 border border-slate-200 no-print">
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cek tagihan / upload bukti / cetak (ID atau No. WA):</label>
+          <div class="flex gap-2">
+            <input type="text" id="inputCari" placeholder="KBK-001 atau 0812xxxx"
+              class="flex-1 min-w-0 border border-slate-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-800" />
+            <button type="button" onclick="cariManual()"
+              class="bg-blue-900 text-white px-4 py-2 rounded-xl text-xs font-bold hover:bg-blue-800 shrink-0">
+              Cek
+            </button>
+          </div>
+        </div>
+
+        <!-- KARTU TAGIHAN & BUKTI CETAK -->
+        <div id="kartu-pendaftaran" class="hidden bg-white rounded-2xl shadow-md p-4 border border-slate-200">
+
+          <!-- KARTU TAGIHAN & UPLOAD FOTO BUKTI -->
+          <div id="banner-pending" class="bg-blue-50 border border-blue-200 rounded-xl p-3.5 mb-4 no-print">
+            <div class="flex items-center justify-between gap-2 pb-2.5 border-b border-blue-200/70">
               <div class="flex items-center gap-2">
-                <strong id="tagihanId" class="font-mono text-blue-900">-</strong>
-                <button type="button" onclick="salinTeks('tagihanId')" class="text-[11px] bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded font-semibold text-slate-700">
-                  Salin
+                <span class="relative flex h-2.5 w-2.5 shrink-0">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
+                </span>
+                <span class="text-xs font-extrabold text-blue-950 uppercase">Kartu Tagihan</span>
+              </div>
+              <span id="badgeMenunggu" class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">
+                Menunggu Konfirm Panitia
+              </span>
+            </div>
+
+            <div class="mt-3 bg-white p-3.5 rounded-xl border border-blue-100 space-y-2.5 text-xs">
+              <div class="flex justify-between items-center gap-2">
+                <span class="text-slate-500">ID Daftar</span>
+                <div class="flex items-center gap-1.5">
+                  <strong id="tagihanId" class="font-mono text-blue-900">-</strong>
+                  <button type="button" onclick="salinTeks('tagihanId')"
+                    class="text-[10px] bg-slate-100 hover:bg-slate-200 px-2 py-0.5 rounded font-semibold text-slate-700">
+                    Salin
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex justify-between items-start gap-3">
+                <span class="text-slate-500 shrink-0">Nama Peserta</span>
+                <strong id="tagihanPeserta" class="text-right text-slate-900">-</strong>
+              </div>
+
+              <div class="flex justify-between items-start gap-3">
+                <span class="text-slate-500 shrink-0">Penanggung Jawab</span>
+                <span id="tagihanPendaftar" class="text-right font-medium text-slate-700">-</span>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 flex justify-between items-center gap-2">
+                <div>
+                  <p class="text-[11px] text-slate-500">Nominal Transfer (Pas)</p>
+                  <p id="displayNominal" class="text-xl font-black text-red-600">Rp 0</p>
+                </div>
+                <button type="button" id="btnSalinNominal" data-raw="0" onclick="salinAngkaNominal()"
+                  class="text-[11px] bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-2.5 py-1.5 rounded-lg shrink-0">
+                  Salin Nominal
                 </button>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100 space-y-1.5 bg-slate-50 p-2.5 rounded-lg">
+                <div class="flex justify-between items-center gap-2">
+                  <span class="break-all"><strong>Rek:</strong> <span id="noRekening" class="font-mono">000-000-0000 (Ganti No. Rek)</span></span>
+                  <button type="button" onclick="salinTeks('noRekening')"
+                    class="text-[10px] bg-white border border-slate-200 hover:bg-slate-100 px-2 py-0.5 rounded font-semibold shrink-0">
+                    Salin
+                  </button>
+                </div>
+                <p><strong>Bank / A.N:</strong> Bank Papua — Panitia Santa Claus IKB Kanibararuko</p>
+                <p class="text-slate-500">WA: Lily (0812 8061 9258) / Grace (0813 4434 4899)</p>
+              </div>
+
+              <!-- FORM UPLOAD FOTO BUKTI TRANSFER -->
+              <div class="pt-2.5 border-t border-slate-100 space-y-2">
+                <label class="block text-xs font-bold text-blue-950">
+                  Upload Foto / Screenshot Bukti Transfer *
+                </label>
+                <p class="text-[11px] text-slate-500 leading-snug">
+                  Membantu panitia mencocokkan transfer bila ada pembayaran bersamaan.
+                </p>
+
+                <input type="file" id="inputBukti" accept="image/*"
+                  class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-900 file:text-white hover:file:bg-blue-800" />
+
+                <img id="previewBukti" alt="Pratinjau Bukti Transfer"
+                  class="hidden w-full max-h-48 object-contain rounded-lg border border-slate-200 bg-slate-50 p-1" />
+
+                <button type="button" id="btnUploadBukti" onclick="kirimBuktiTransfer()"
+                  class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
+                  📤 Kirim Foto Bukti Pengiriman
+                </button>
+
+                <p id="statusUploadBukti" class="text-[11px] text-slate-600 text-center"></p>
               </div>
             </div>
 
-            <div class="flex justify-between items-start gap-4">
-              <span class="text-xs text-slate-500">Atas Nama Peserta</span>
-              <strong id="tagihanPeserta" class="text-right text-slate-900">-</strong>
-            </div>
+            <p class="text-[11px] text-slate-600 mt-2.5 text-center leading-snug">
+              Setelah bukti dikirim &amp; panitia mengubah status menjadi <strong>LUNAS</strong>, tombol cetak terbuka otomatis.
+            </p>
+          </div>
 
-            <div class="flex justify-between items-start gap-4">
-              <span class="text-xs text-slate-500">Penanggung Jawab</span>
-              <span id="tagihanPendaftar" class="text-right font-medium text-slate-700">-</span>
-            </div>
-
-            <div class="pt-2.5 border-t border-slate-100 flex justify-between items-center">
+          <!-- BANNER LUNAS -->
+          <div id="banner-lunas" class="hidden bg-emerald-50 border border-emerald-400 rounded-xl p-3.5 mb-4 no-print">
+            <div class="flex items-center gap-2.5">
+              <div class="bg-emerald-600 text-white rounded-full p-1.5 font-bold text-xs shrink-0">✓</div>
               <div>
-                <p class="text-xs text-slate-500">Nominal Transfer (Pas)</p>
-                <p id="displayNominal" class="text-2xl font-black text-red-600">Rp 0</p>
+                <h3 class="font-bold text-emerald-900 text-xs">PEMBAYARAN TERKONFIRMASI LUNAS!</h3>
+                <p class="text-[11px] text-emerald-800">Silakan cetak atau simpan PDF bukti pendaftaran di bawah.</p>
               </div>
-              <button type="button" id="btnSalinNominal" data-raw="0" onclick="salinAngkaNominal()"
-                class="text-xs bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-3 py-2 rounded-lg">
-                Salin Nominal
-              </button>
             </div>
+          </div>
 
-            <div class="pt-2.5 border-t border-slate-100 text-xs space-y-1.5 bg-slate-50 p-3 rounded-lg">
-              <div class="flex justify-between items-center">
-                <span><strong>Rekening Panitia:</strong> <span id="noRekening" class="font-mono">000-000-0000 </span></span>
-                <button type="button" onclick="salinTeks('noRekening')" class="text-[11px] bg-white border border-slate-200 hover:bg-slate-100 px-2 py-0.5 rounded font-semibold">
-                  Salin Rek
-                </button>
+          <!-- AREA YANG AKAN DICETAK -->
+          <div id="area-cetak" class="border-2 border-dashed border-slate-300 rounded-xl p-3.5 bg-slate-50/50">
+            <div class="flex justify-between items-start gap-2 border-b border-slate-300 pb-2.5 mb-2.5">
+              <div class="min-w-0">
+                <p class="text-[10px] font-bold text-blue-900 uppercase leading-tight">IKB Kanibararuko</p>
+                <h2 class="text-sm font-extrabold text-red-700 leading-tight mt-0.5">BUKTI PENDAFTARAN SANTA</h2>
+                <p class="text-[11px] text-slate-500 mt-0.5">ID: <strong id="cetakId" class="text-slate-900">-</strong></p>
               </div>
-              <p><strong>Bank / Atas Nama:</strong> Bank Papua — Panitia Santa Claus Ikatan Keluarga Besar Kanibararuko</p>
-              <p class="text-blue-900 font-medium pt-1">
-                💡 Cantumkan <strong>ID Pendaftaran</strong> &amp; <strong>Nama Peserta</strong> pada berita transfer bila tersedia.
-              </p>
-              <p class="text-slate-500">
-                Kontak Panitia: Lily (0812 8061 9258) / Grace (0813 4434 4899)
-              </p>
+              <div id="qrcode" class="bg-white p-1 border border-slate-200 rounded shrink-0"></div>
+            </div>
+
+            <div class="space-y-1.5 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Peserta:</span>
+                <span class="font-bold text-right" id="cetakPeserta">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Penanggung Jawab:</span>
+                <span class="font-semibold text-right" id="cetakPendaftar">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">No. WA:</span>
+                <span class="font-semibold text-right" id="cetakWa">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Jumlah:</span>
+                <span class="font-semibold text-right" id="cetakJumlah">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Alamat:</span>
+                <span class="font-semibold text-right" id="cetakAlamat">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Total Bayar:</span>
+                <span class="font-bold text-right" id="cetakTotal">-</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Jadwal:</span>
+                <span class="font-semibold text-right text-blue-900" id="cetakJadwal">-</span>
+              </div>
+              <div class="flex justify-between gap-2 pt-1 border-t border-slate-200">
+                <span class="text-slate-500 shrink-0">Status:</span>
+                <span class="font-black text-right" id="cetakStatusBadge">BELUM LUNAS</span>
+              </div>
+            </div>
+
+            <div class="mt-3 pt-2 border-t border-slate-200 text-[10px] text-slate-500 text-center leading-tight">
+              *Sah bila status LUNAS. Hadiah disiapkan pendaftar &amp; diserahkan H-5.
             </div>
           </div>
 
-          <p class="text-[11px] text-slate-600 mt-3 text-center">
-            Setelah SMS Banking diterima panitia dan status diubah menjadi <strong>LUNAS</strong>, tombol cetak di bawah akan terbuka otomatis.
-          </p>
-        </div>
-
-        <!-- BANNER LUNAS -->
-        <div id="banner-lunas" class="hidden bg-emerald-50 border border-emerald-400 rounded-xl p-4 mb-5 no-print">
-          <div class="flex items-center gap-3">
-            <div class="bg-emerald-600 text-white rounded-full p-1.5 font-bold text-xs">✓</div>
-            <div>
-              <h3 class="font-bold text-emerald-900 text-sm">PEMBAYARAN TERKONFIRMASI LUNAS!</h3>
-              <p class="text-xs text-emerald-800">Silakan cetak atau simpan PDF bukti pendaftaran di bawah ini.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- AREA YANG AKAN DICETAK -->
-        <div id="area-cetak" class="border-2 border-dashed border-slate-300 rounded-xl p-5 bg-slate-50/50">
-          <div class="flex justify-between items-start border-b border-slate-300 pb-3 mb-3">
-            <div>
-              <p class="text-[11px] font-bold text-blue-900 uppercase">Ikatan Keluarga Besar Kanibararuko</p>
-              <h2 class="text-lg font-extrabold text-red-700">BUKTI PENDAFTARAN SANTA CLAUS</h2>
-              <p class="text-xs text-slate-500">ID Registrasi: <strong id="cetakId" class="text-slate-900">-</strong></p>
-            </div>
-            <div id="qrcode" class="bg-white p-1 border border-slate-200 rounded"></div>
+          <!-- TOMBOL CETAK -->
+          <div class="mt-4 no-print">
+            <button id="btnCetak" type="button" onclick="window.print()" disabled
+              class="w-full py-3.5 px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 bg-slate-300 text-slate-500 cursor-not-allowed">
+              🔒 Cetak Terkunci (Menunggu Lunas)
+            </button>
           </div>
 
-          <div class="grid grid-cols-2 gap-y-2 text-xs">
-            <span class="text-slate-500">Atas Nama Peserta:</span>
-            <span class="font-bold text-right" id="cetakPeserta">-</span>
-
-            <span class="text-slate-500">Penanggung Jawab:</span>
-            <span class="font-semibold text-right" id="cetakPendaftar">-</span>
-
-            <span class="text-slate-500">No. WhatsApp:</span>
-            <span class="font-semibold text-right" id="cetakWa">-</span>
-
-            <span class="text-slate-500">Jumlah Peserta:</span>
-            <span class="font-semibold text-right" id="cetakJumlah">-</span>
-
-            <span class="text-slate-500">Alamat Kunjungan:</span>
-            <span class="font-semibold text-right" id="cetakAlamat">-</span>
-
-            <span class="text-slate-500">Total Pembayaran:</span>
-            <span class="font-bold text-right" id="cetakTotal">-</span>
-
-            <span class="text-slate-500">Jadwal Kunjungan:</span>
-            <span class="font-semibold text-right text-blue-900" id="cetakJadwal">-</span>
-
-            <span class="text-slate-500">Status Pembayaran:</span>
-            <span class="font-black text-right" id="cetakStatusBadge">BELUM LUNAS</span>
-          </div>
-
-          <div class="mt-4 pt-2 border-t border-slate-200 text-[10px] text-slate-500 text-center">
-            *Bukti ini sah setelah status tercantum LUNAS. Hadiah disiapkan pendaftar dan diserahkan H-5.
-          </div>
         </div>
+      </section>
 
-        <!-- TOMBOL CETAK (TERKUNCI JIKA BELUM LUNAS) -->
-        <div class="mt-5 no-print">
-          <button id="btnCetak" onclick="window.print()" disabled
-            class="w-full py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-slate-300 text-slate-500 cursor-not-allowed">
-            🔒 Tombol Cetak Terkunci (Menunggu Status Lunas)
-          </button>
-        </div>
-
-      </div>
-    </section>
-
-  </main>
+    </main>
+  </div>
 
   <script>
-    // TEMPEL WEB APP URL GOOGLE APPS SCRIPT ANDA DI SINI:
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxvHKZZIhA2v7o4MFb-LpJBxEH8kCdjOFIkATVCTqlNB_17qm5QxwEfN8piHT2QjmCZ2w/exec";
 
     let pollingTimer = null;
     let activeQuery = localStorage.getItem("santa_reg_id") || "";
+    let currentRegId = "";
+    let compressedBase64 = "";
+    let compressedMime = "image/jpeg";
 
     document.getElementById("jumlahPeserta").addEventListener("input", function() {
       const jml = parseInt(this.value, 10) || 1;
       const total = jml * 150000;
       document.getElementById("estimasiHarga").innerText = "Rp " + total.toLocaleString("id-ID");
     });
+
+    // Kompres gambar sebelum diupload agar ringan
+    document.getElementById("inputBukti").addEventListener("change", function(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const img = new Image();
+        img.onload = function() {
+          const maxWidth = 900;
+          let width = img.width;
+          let height = img.height;
+
+          if (width > maxWidth) {
+            height = Math.round((height * maxWidth) / width);
+            width = maxWidth;
+          }
+
+          const canvas = document.createElement("canvas");
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext("2d");
+          ctx.drawImage(img, 0, 0, width, height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.75);
+          compressedMime = "image/jpeg";
+          compressedBase64 = dataUrl.split(",")[1] || "";
+
+          const preview = document.getElementById("previewBukti");
+          preview.src = dataUrl;
+          preview.classList.remove("hidden");
+          document.getElementById("statusUploadBukti").innerText = "Foto siap dikirim.";
+        };
+        img.src = event.target.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    async function kirimBuktiTransfer() {
+      if (!currentRegId) {
+        return alert("ID pendaftaran belum aktif.");
+      }
+      if (!compressedBase64) {
+        return alert("Pilih foto atau screenshot bukti transfer terlebih dahulu.");
+      }
+
+      const btn = document.getElementById("btnUploadBukti");
+      const info = document.getElementById("statusUploadBukti");
+      btn.disabled = true;
+      btn.innerText = "Mengunggah Bukti...";
+      info.innerText = "Sedang mengirim foto bukti transfer...";
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "uploadProof",
+            id: currentRegId,
+            mimeType: compressedMime,
+            imageBase64: compressedBase64
+          })
+        });
+        const result = await res.json();
+
+        if (result.status === "success") {
+          info.innerHTML = "✅ Bukti transfer terkirim! Menunggu verifikasi panitia.";
+          info.className = "text-[11px] text-emerald-700 font-semibold text-center";
+          document.getElementById("badgeMenunggu").innerText = "Bukti Terkirim";
+        } else {
+          info.innerText = "Gagal upload: " + result.message;
+          info.className = "text-[11px] text-red-600 text-center";
+        }
+      } catch (err) {
+        info.innerText = "Gangguan jaringan saat mengunggah bukti.";
+        info.className = "text-[11px] text-red-600 text-center";
+      } finally {
+        btn.disabled = false;
+        btn.innerText = "📤 Kirim Foto Bukti Transfer";
+      }
+    }
 
     document.getElementById("santaForm").addEventListener("submit", async function(e) {
       e.preventDefault();
@@ -284,6 +407,7 @@
       try {
         const res = await fetch(SCRIPT_URL, {
           method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
           body: JSON.stringify(payload)
         });
         const result = await res.json();
@@ -320,13 +444,13 @@
       if (tab === "form") {
         document.getElementById("view-form").classList.remove("hidden");
         document.getElementById("view-status").classList.add("hidden");
-        document.getElementById("tab-form").className = "flex-1 py-2.5 text-sm font-bold rounded-lg bg-blue-900 text-white transition";
-        document.getElementById("tab-status").className = "flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition";
+        document.getElementById("tab-form").className = "py-2.5 px-2 text-xs font-bold rounded-lg bg-blue-900 text-white transition leading-tight";
+        document.getElementById("tab-status").className = "py-2.5 px-2 text-xs font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition leading-tight";
       } else {
         document.getElementById("view-form").classList.add("hidden");
         document.getElementById("view-status").classList.remove("hidden");
-        document.getElementById("tab-status").className = "flex-1 py-2.5 text-sm font-bold rounded-lg bg-blue-900 text-white transition";
-        document.getElementById("tab-form").className = "flex-1 py-2.5 text-sm font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition";
+        document.getElementById("tab-status").className = "py-2.5 px-2 text-xs font-bold rounded-lg bg-blue-900 text-white transition leading-tight";
+        document.getElementById("tab-form").className = "py-2.5 px-2 text-xs font-bold rounded-lg text-slate-600 hover:bg-slate-100 transition leading-tight";
         if (activeQuery) mulaiAutoCek(activeQuery);
       }
     }
@@ -364,18 +488,23 @@
     }
 
     function renderKartu(data) {
+      currentRegId = data.id;
       document.getElementById("kartu-pendaftaran").classList.remove("hidden");
       const angkaMurni = Number(data.totalTransfer) || 0;
       const nominalFormatted = "Rp " + angkaMurni.toLocaleString("id-ID");
 
-      // Isi data Kartu Tagihan
       document.getElementById("tagihanId").innerText = data.id;
       document.getElementById("tagihanPeserta").innerText = data.namaPeserta;
       document.getElementById("tagihanPendaftar").innerText = data.namaPendaftar;
       document.getElementById("displayNominal").innerText = nominalFormatted;
       document.getElementById("btnSalinNominal").setAttribute("data-raw", String(angkaMurni));
 
-      // Isi data Bukti Cetak
+      if (data.buktiTransfer) {
+        document.getElementById("badgeMenunggu").innerText = "Bukti Terkirim";
+        document.getElementById("statusUploadBukti").innerText = "✅ Bukti sudah diterima sistem.";
+        document.getElementById("statusUploadBukti").className = "text-[11px] text-emerald-700 font-semibold text-center";
+      }
+
       document.getElementById("cetakId").innerText = data.id;
       document.getElementById("cetakPeserta").innerText = data.namaPeserta;
       document.getElementById("cetakPendaftar").innerText = data.namaPendaftar;
@@ -389,8 +518,8 @@
       qrContainer.innerHTML = "";
       new QRCode(qrContainer, {
         text: `${data.id}|${data.namaPeserta}|${data.paymentStatus}`,
-        width: 64,
-        height: 64
+        width: 56,
+        height: 56
       });
 
       const btnCetak = document.getElementById("btnCetak");
@@ -404,8 +533,8 @@
         badge.className = "font-black text-right text-emerald-700";
 
         btnCetak.disabled = false;
-        btnCetak.className = "w-full py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg cursor-pointer";
-        btnCetak.innerHTML = "🖨️ Cetak / Simpan PDF Bukti Pendaftaran";
+        btnCetak.className = "w-full py-3.5 px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white shadow-lg cursor-pointer";
+        btnCetak.innerHTML = "🖨️ Cetak / Simpan PDF Bukti";
       } else {
         document.getElementById("banner-pending").classList.remove("hidden");
         document.getElementById("banner-lunas").classList.add("hidden");
@@ -414,8 +543,8 @@
         badge.className = "font-black text-right text-amber-600";
 
         btnCetak.disabled = true;
-        btnCetak.className = "w-full py-3.5 rounded-xl font-bold text-sm transition flex items-center justify-center gap-2 bg-slate-300 text-slate-500 cursor-not-allowed";
-        btnCetak.innerHTML = "🔒 Tombol Cetak Terkunci (Menunggu Status Lunas)";
+        btnCetak.className = "w-full py-3.5 px-3 rounded-xl font-bold text-xs transition flex items-center justify-center gap-2 bg-slate-300 text-slate-500 cursor-not-allowed";
+        btnCetak.innerHTML = "🔒 Cetak Terkunci (Menunggu Lunas)";
       }
     }
 
