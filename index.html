@@ -759,10 +759,6 @@
     }
 
     function deteksiLabelDiskonDariTotal(jumlahAnak, totalTransfer) {
-      const info = hitungHargaDiskon(jumlahAnak);
-      if (Number(totalTransfer) === info.total && info.persenDiskon > 0) {
-        return `(Sudah termasuk diskon ${info.persenDiskon}%)`;
-      }
       return "";
     }
 
