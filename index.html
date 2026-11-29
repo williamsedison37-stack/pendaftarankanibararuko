@@ -40,7 +40,7 @@
       <h1 class="text-xl font-extrabold mt-1 leading-snug">🎅 Santa Claus Coming Home</h1>
       <p class="text-xs italic text-blue-100 mt-0.5">"Merayakan Natal lebih dekat Bersama Keluarga"</p>
       <div class="mt-2.5 inline-block bg-white/15 px-3 py-1 rounded-full text-[11px] leading-tight">
-        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Biaya: <strong>Rp 100.000 / Anak</strong>
+        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Tarif: <strong>Rp 100.000 / Anak</strong>
       </div>
     </header>
 
@@ -61,9 +61,9 @@
       <!-- VIEW 1: FORMULIR PENDAFTARAN -->
       <section id="view-form" class="bg-white rounded-2xl shadow-md p-4 border border-slate-200">
         <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg mb-4 text-xs text-amber-900 space-y-1">
-          <p class="font-bold">Informasi Biaya &amp; Ketentuan:</p>
-          <p>• Tarif: <strong>Rp 100.000 / Anak</strong> (nominal pas).</p>
-          <p>• Fasilitas: Snack, Suvenir &amp; Foto Bersama Santa Claus.</p>
+          <p class="font-bold">Informasi Biaya &amp; Diskon:</p>
+          <p>• Tarif normal: <strong>Rp 100.000 / Anak</strong> (nominal pas).</p>
+          <p>• Promo Keluarga: <strong>Diskon 25%</strong> untuk <strong>2 anak</strong> &amp; <strong>Diskon 15%</strong> untuk <strong>&gt; 2 anak</strong>.</p>
           <p>• Hadiah disiapkan orang tua &amp; diserahkan maks. <strong>H-5</strong>.</p>
         </div>
 
@@ -122,9 +122,20 @@
             </label>
           </div>
 
-          <div class="bg-blue-50 p-3.5 rounded-xl border border-blue-200 flex justify-between items-center">
-            <span class="text-xs font-bold text-blue-950">Total Tagihan (Pas):</span>
-            <span id="estimasiHarga" class="text-lg font-extrabold text-blue-900">Rp 150.000</span>
+          <!-- RINGKASAN HARGA & DISKON -->
+          <div class="bg-blue-50 p-3.5 rounded-xl border border-blue-200 space-y-1.5 text-xs">
+            <div class="flex justify-between items-center text-slate-600">
+              <span>Subtotal Tarif:</span>
+              <span id="rincianSubtotal" class="font-semibold">Rp 100.000</span>
+            </div>
+            <div id="barisDiskon" class="hidden flex justify-between items-center text-emerald-700 font-bold">
+              <span id="labelDiskon">Diskon:</span>
+              <span id="rincianDiskon">-Rp 0</span>
+            </div>
+            <div class="pt-1.5 border-t border-blue-200 flex justify-between items-center">
+              <span class="font-bold text-blue-950">Total Tagihan (Pas):</span>
+              <span id="estimasiHarga" class="text-lg font-extrabold text-blue-900">Rp 100.000</span>
+            </div>
           </div>
 
           <button type="submit" id="btnSubmit"
@@ -194,6 +205,7 @@
                 <div>
                   <p class="text-[11px] text-slate-500">Nominal Transfer (Pas)</p>
                   <p id="displayNominal" class="text-xl font-black text-red-600">Rp 0</p>
+                  <p id="infoDiskonTagihan" class="text-[10px] text-emerald-700 font-semibold hidden"></p>
                 </div>
                 <button type="button" id="btnSalinNominal" data-raw="0" onclick="salinAngkaNominal()"
                   class="text-[11px] bg-red-50 hover:bg-red-100 border border-red-200 text-red-700 font-bold px-2.5 py-1.5 rounded-lg shrink-0">
@@ -234,7 +246,7 @@
             </div>
 
             <p class="text-[11px] text-slate-600 mt-2.5 text-center leading-snug">
-              Setelah bukti dikirim &amp; panitia mengubah status menjadi <strong>LUNAS</strong>, tombol cetak terbuka otomatis.
+              Setelah bukti dikirim &amp; panitia konfirmasi status <strong>LUNAS</strong>, tombol cetak terbuka otomatis.
             </p>
           </div>
 
@@ -359,6 +371,39 @@
     let compressedBase64 = "";
     let compressedMime = "image/jpeg";
 
+    function hitungHargaDiskon(jumlahAnak) {
+      const hargaPerAnak = 100000;
+      const jml = Math.max(1, parseInt(jumlahAnak, 10) || 1);
+      const subtotal = hargaPerAnak * jml;
+
+      let persenDiskon = 0;
+      if (jml === 2) {
+        persenDiskon = 25;
+      } else if (jml > 2) {
+        persenDiskon = 15;
+      }
+
+      const potongan = Math.round((subtotal * persenDiskon) / 100);
+      const total = subtotal - potongan;
+
+      return { jml, subtotal, persenDiskon, potongan, total };
+    }
+
+    function updateRingkasanHarga(jumlahAnak) {
+      const info = hitungHargaDiskon(jumlahAnak);
+      document.getElementById("rincianSubtotal").innerText = "Rp " + info.subtotal.toLocaleString("id-ID");
+      document.getElementById("estimasiHarga").innerText = "Rp " + info.total.toLocaleString("id-ID");
+
+      const barisDiskon = document.getElementById("barisDiskon");
+      if (info.persenDiskon > 0) {
+        barisDiskon.classList.remove("hidden");
+        document.getElementById("labelDiskon").innerText = `Diskon (${info.persenDiskon}%):`;
+        document.getElementById("rincianDiskon").innerText = "-Rp " + info.potongan.toLocaleString("id-ID");
+      } else {
+        barisDiskon.classList.add("hidden");
+      }
+    }
+
     function buatTemplateAnak(index) {
       const idx = index + 1;
       const baikHtml = DAFTAR_PERILAKU_BAIK.map(item => `
@@ -379,7 +424,7 @@
         <div class="blok-anak border-2 border-blue-900/20 bg-slate-50/70 rounded-2xl p-3.5 space-y-3" data-index="${index}">
           <div class="bg-red-700 text-white text-xs font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg flex justify-between items-center">
             <span>Data Anak ke-${idx}</span>
-            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Rp 150.000</span>
+            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Tarif Rp 100.000</span>
           </div>
 
           <div>
@@ -462,8 +507,7 @@
         }
       }
 
-      const total = jumlahBaru * 150000;
-      document.getElementById("estimasiHarga").innerText = "Rp " + total.toLocaleString("id-ID");
+      updateRingkasanHarga(jumlahBaru);
     }
 
     document.getElementById("jumlahAnak").addEventListener("change", function() {
@@ -714,17 +758,37 @@
       });
     }
 
+    function deteksiLabelDiskonDariTotal(jumlahAnak, totalTransfer) {
+      const info = hitungHargaDiskon(jumlahAnak);
+      if (Number(totalTransfer) === info.total && info.persenDiskon > 0) {
+        return `(Sudah termasuk diskon ${info.persenDiskon}%)`;
+      }
+      return "";
+    }
+
     function renderKartu(data) {
       currentRegId = data.id;
       document.getElementById("kartu-pendaftaran").classList.remove("hidden");
       const angkaMurni = Number(data.totalTransfer) || 0;
       const nominalFormatted = "Rp " + angkaMurni.toLocaleString("id-ID");
+      const jumlahTerdaftar = String(data.namaAnak || "").includes(" | ")
+        ? String(data.namaAnak).split(" | ").length
+        : 1;
+      const ketDiskon = deteksiLabelDiskonDariTotal(jumlahTerdaftar, angkaMurni);
 
       document.getElementById("tagihanId").innerText = data.id;
       document.getElementById("tagihanPeserta").innerText = formatPipedList(data.namaAnak);
       document.getElementById("tagihanPendaftar").innerText = data.namaOrangTua;
       document.getElementById("displayNominal").innerText = nominalFormatted;
       document.getElementById("btnSalinNominal").setAttribute("data-raw", String(angkaMurni));
+
+      const infoDiskonEl = document.getElementById("infoDiskonTagihan");
+      if (ketDiskon) {
+        infoDiskonEl.innerText = ketDiskon;
+        infoDiskonEl.classList.remove("hidden");
+      } else {
+        infoDiskonEl.classList.add("hidden");
+      }
 
       if (data.buktiTransfer) {
         document.getElementById("badgeMenunggu").innerText = "Bukti Terkirim";
@@ -748,7 +812,7 @@
       document.getElementById("cetakAtribut").innerText = formatPipedList(data.atributPit);
       document.getElementById("cetakPerilakuBaik").innerText = formatPipedList(data.perilakuBaik);
       document.getElementById("cetakPerilakuKurangBaik").innerText = formatPipedList(data.perilakuKurangBaik);
-      document.getElementById("cetakTotal").innerText = nominalFormatted;
+      document.getElementById("cetakTotal").innerText = ketDiskon ? `${nominalFormatted} ${ketDiskon}` : nominalFormatted;
       document.getElementById("cetakJadwal").innerText = formatJadwalLongDate(data.jadwal);
 
       const qrContainer = document.getElementById("qrcode");
