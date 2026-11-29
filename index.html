@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Pendaftaran Santa Claus Coming Home - IKB Kanibararuko</title>
+  <title>Formulir Pendaftaran Santa Claus Coming Home - IKB Kanibararuko</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
   <style>
     html, body {
       overflow-x: hidden;
     }
-    input, textarea, select {
+    input[type="text"], input[type="tel"], input[type="number"], textarea, select {
       font-size: 16px !important;
     }
     @media print {
@@ -22,7 +22,8 @@
         top: 0;
         width: 100%;
         border: 2px solid #1e3a8a;
-        padding: 16px;
+        padding: 14px;
+        background: #ffffff !important;
       }
       .no-print { display: none !important; }
     }
@@ -39,7 +40,7 @@
       <h1 class="text-xl font-extrabold mt-1 leading-snug">🎅 Santa Claus Coming Home</h1>
       <p class="text-xs italic text-blue-100 mt-0.5">"Merayakan Natal lebih dekat Bersama Keluarga"</p>
       <div class="mt-2.5 inline-block bg-white/15 px-3 py-1 rounded-full text-[11px] leading-tight">
-        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Tutup: <strong>2 Des 2026</strong>
+        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Biaya: <strong>Rp 150.000 / Anak</strong>
       </div>
     </header>
 
@@ -60,51 +61,75 @@
       <!-- VIEW 1: FORMULIR PENDAFTARAN -->
       <section id="view-form" class="bg-white rounded-2xl shadow-md p-4 border border-slate-200">
         <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg mb-4 text-xs text-amber-900 space-y-1">
-          <p class="font-bold text-xs">Biaya &amp; Ketentuan:</p>
-          <p>• Biaya: <strong>Rp 150.000 / Peserta</strong> (nominal pas)</p>
-          <p>• Fasilitas: Snack, Suvenir &amp; Foto Bersama Santa</p>
-          <p>• Hadiah disiapkan pendaftar &amp; diserahkan maks. <strong>H-5</strong></p>
+          <p class="font-bold">Informasi Biaya &amp; Ketentuan:</p>
+          <p>• Tarif: <strong>Rp 150.000 / Anak</strong> (nominal pas).</p>
+          <p>• Fasilitas: Snack, Suvenir &amp; Foto Bersama Santa Claus.</p>
+          <p>• Hadiah disiapkan orang tua &amp; diserahkan maks. <strong>H-5</strong>.</p>
         </div>
 
-        <form id="santaForm" class="space-y-3.5">
-          <div>
-            <label class="block text-xs font-bold mb-1 text-slate-700">Nama Orang Tua / Penanggung Jawab *</label>
-            <input type="text" id="namaPendaftar" required placeholder="Contoh: Bpk. Markus / Ibu Sarah"
-              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+        <form id="santaForm" class="space-y-5">
+
+          <!-- B. IDENTITAS ORANG TUA/WALI & ALAMAT -->
+          <div class="space-y-3">
+            <div class="bg-red-700 text-white text-xs font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg">
+              Identitas Orang Tua / Wali &amp; Kunjungan
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700">1. Nama Orang Tua / Wali *</label>
+              <input type="text" id="namaOrangTua" required placeholder="Contoh: Bpk. Markus / Ibu Sarah"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700">2. Nomor HP / WhatsApp Aktif *</label>
+              <input type="tel" id="noWa" required placeholder="0812xxxxxxxx"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700">3. Alamat / Domisili Kunjungan *</label>
+              <textarea id="alamat" rows="2" required placeholder="Nama jalan, nomor rumah, patokan wilayah..."
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700">4. Jumlah Anak yang Didaftarkan *</label>
+              <select id="jumlahAnak"
+                class="w-full border border-slate-300 rounded-xl px-3 py-2.5 bg-white font-bold text-blue-950 focus:ring-2 focus:ring-blue-800 outline-none">
+                <option value="1" selected>1 Anak (Rp 150.000)</option>
+                <option value="2">2 Anak (Rp 300.000)</option>
+                <option value="3">3 Anak (Rp 450.000)</option>
+                <option value="4">4 Anak (Rp 600.000)</option>
+                <option value="5">5 Anak (Rp 750.000)</option>
+              </select>
+            </div>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold mb-1 text-slate-700">Nomor WhatsApp Aktif *</label>
-            <input type="tel" id="noWa" required placeholder="0812xxxxxxxx"
-              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+          <!-- A, C, E. BLOK DINAMIS PER ANAK -->
+          <div id="container-anak" class="space-y-4"></div>
+
+          <!-- D. KONFIRMASI PENDAFTARAN -->
+          <div class="space-y-2.5">
+            <div class="bg-red-700 text-white text-xs font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg">
+              Konfirmasi Pendaftaran
+            </div>
+            <label class="flex items-start gap-2.5 bg-slate-50 border border-slate-300 rounded-xl p-3 text-xs text-slate-700 cursor-pointer">
+              <input type="checkbox" id="konfirmasiSetuju" required class="mt-0.5 w-4 h-4 accent-blue-900 shrink-0" />
+              <span class="leading-relaxed">
+                Saya menyatakan bahwa informasi yang diberikan adalah benar dan bersedia mengikuti kegiatan <strong>SANTA CLAUS COMING HOME</strong>.
+              </span>
+            </label>
           </div>
 
-          <div>
-            <label class="block text-xs font-bold mb-1 text-slate-700">Jumlah Peserta (Anak) *</label>
-            <input type="number" id="jumlahPeserta" min="1" max="20" value="1" required
-              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold mb-1 text-slate-700">Nama Lengkap Peserta (Pisahkan koma jika &gt;1) *</label>
-            <input type="text" id="namaPeserta" required placeholder="Contoh: Gabriel, Gloria"
-              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold mb-1 text-slate-700">Alamat Lengkap Kunjungan Santa *</label>
-            <textarea id="alamat" rows="2" required placeholder="Nama jalan, nomor rumah, patokan..."
-              class="w-full border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none"></textarea>
-          </div>
-
-          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 flex justify-between items-center">
-            <span class="text-xs font-semibold text-slate-600">Total Tagihan (Pas):</span>
-            <span id="estimasiHarga" class="text-base font-extrabold text-blue-900">Rp 150.000</span>
+          <div class="bg-blue-50 p-3.5 rounded-xl border border-blue-200 flex justify-between items-center">
+            <span class="text-xs font-bold text-blue-950">Total Tagihan (Pas):</span>
+            <span id="estimasiHarga" class="text-lg font-extrabold text-blue-900">Rp 150.000</span>
           </div>
 
           <button type="submit" id="btnSubmit"
             class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3.5 rounded-xl shadow-md transition text-sm">
-            Buat Tagihan Pembayaran →
+            Simpan &amp; Buat Tagihan Pembayaran →
           </button>
         </form>
       </section>
@@ -139,7 +164,7 @@
                 <span class="text-xs font-extrabold text-blue-950 uppercase">Kartu Tagihan</span>
               </div>
               <span id="badgeMenunggu" class="text-[10px] bg-amber-100 text-amber-800 font-bold px-2 py-0.5 rounded-full">
-                Menunggu Konfirm Panitia
+                Menunggu Transfer
               </span>
             </div>
 
@@ -156,12 +181,12 @@
               </div>
 
               <div class="flex justify-between items-start gap-3">
-                <span class="text-slate-500 shrink-0">Nama Peserta</span>
+                <span class="text-slate-500 shrink-0">Nama Anak</span>
                 <strong id="tagihanPeserta" class="text-right text-slate-900">-</strong>
               </div>
 
               <div class="flex justify-between items-start gap-3">
-                <span class="text-slate-500 shrink-0">Penanggung Jawab</span>
+                <span class="text-slate-500 shrink-0">Orang Tua / Wali</span>
                 <span id="tagihanPendaftar" class="text-right font-medium text-slate-700">-</span>
               </div>
 
@@ -188,15 +213,11 @@
                 <p class="text-slate-500">WA: Lily (0812 8061 9258) / Grace (0813 4434 4899)</p>
               </div>
 
-              <!-- FORM UPLOAD FOTO BUKTI TRANSFER -->
+              <!-- UPLOAD FOTO BUKTI TRANSFER -->
               <div class="pt-2.5 border-t border-slate-100 space-y-2">
                 <label class="block text-xs font-bold text-blue-950">
                   Upload Foto / Screenshot Bukti Transfer *
                 </label>
-                <p class="text-[11px] text-slate-500 leading-snug">
-                  Membantu panitia mencocokkan transfer bila ada pembayaran bersamaan.
-                </p>
-
                 <input type="file" id="inputBukti" accept="image/*"
                   class="block w-full text-xs text-slate-600 file:mr-2.5 file:py-2 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-bold file:bg-blue-900 file:text-white hover:file:bg-blue-800" />
 
@@ -205,7 +226,7 @@
 
                 <button type="button" id="btnUploadBukti" onclick="kirimBuktiTransfer()"
                   class="w-full bg-blue-900 hover:bg-blue-800 text-white font-bold py-2.5 rounded-xl text-xs transition">
-                  📤 Kirim Foto Bukti Pengiriman
+                  📤 Kirim Foto Bukti Transfer
                 </button>
 
                 <p id="statusUploadBukti" class="text-[11px] text-slate-600 text-center"></p>
@@ -213,7 +234,7 @@
             </div>
 
             <p class="text-[11px] text-slate-600 mt-2.5 text-center leading-snug">
-              Setelah bukti dikirim &amp; panitia Konfirm Status menjadi <strong>LUNAS</strong>, tombol cetak terbuka otomatis.
+              Setelah bukti dikirim &amp; panitia mengubah status menjadi <strong>LUNAS</strong>, tombol cetak terbuka otomatis.
             </p>
           </div>
 
@@ -229,53 +250,69 @@
           </div>
 
           <!-- AREA YANG AKAN DICETAK -->
-          <div id="area-cetak" class="border-2 border-dashed border-slate-300 rounded-xl p-3.5 bg-slate-50/50">
-            <div class="flex justify-between items-start gap-2 border-b border-slate-300 pb-2.5 mb-2.5">
+          <div id="area-cetak" class="border-2 border-dashed border-slate-300 rounded-xl p-3.5 bg-slate-50/50 space-y-2.5">
+            <div class="flex justify-between items-start gap-2 border-b border-slate-300 pb-2.5">
               <div class="min-w-0">
-                <p class="text-[10px] font-bold text-blue-900 uppercase leading-tight">IKB Kanibararuko</p>
+                <p class="text-[10px] font-bold text-blue-900 uppercase leading-tight">Ikatan Keluarga Besar Kanibararuko</p>
                 <h2 class="text-sm font-extrabold text-red-700 leading-tight mt-0.5">BUKTI PENDAFTARAN SANTA</h2>
-                <p class="text-[11px] text-slate-500 mt-0.5">ID: <strong id="cetakId" class="text-slate-900">-</strong></p>
+                <p class="text-[11px] text-slate-600 mt-0.5">ID: <strong id="cetakId" class="text-slate-900">-</strong></p>
               </div>
               <div id="qrcode" class="bg-white p-1 border border-slate-200 rounded shrink-0"></div>
             </div>
 
-            <div class="space-y-1.5 text-xs">
+            <div class="space-y-1 text-[11px]">
               <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Peserta:</span>
-                <span class="font-bold text-right" id="cetakPeserta">-</span>
+                <span class="text-slate-500 shrink-0">Orang Tua / Wali:</span>
+                <span class="font-bold text-right" id="cetakOrangTua">-</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Penanggung Jawab:</span>
-                <span class="font-semibold text-right" id="cetakPendaftar">-</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">No. WA:</span>
+                <span class="text-slate-500 shrink-0">No. HP / WA:</span>
                 <span class="font-semibold text-right" id="cetakWa">-</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Jumlah:</span>
-                <span class="font-semibold text-right" id="cetakJumlah">-</span>
-              </div>
-              <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Alamat:</span>
+                <span class="text-slate-500 shrink-0">Alamat Kunjungan:</span>
                 <span class="font-semibold text-right" id="cetakAlamat">-</span>
               </div>
+            </div>
+
+            <!-- Rincian Tiap Anak -->
+            <div class="border-t border-slate-200 pt-2 space-y-1.5 text-[11px]">
+              <div>
+                <p class="font-bold text-blue-950">Daftar Anak &amp; Identitas:</p>
+                <p class="text-slate-800 whitespace-pre-line leading-snug" id="cetakDaftarAnak">-</p>
+              </div>
+              <div>
+                <p class="font-bold text-blue-950">Atribut PIT Hitam:</p>
+                <p class="text-slate-800 whitespace-pre-line leading-snug" id="cetakAtribut">-</p>
+              </div>
+              <div>
+                <p class="font-bold text-emerald-800">✓ Perilaku Baik:</p>
+                <p class="text-slate-700 whitespace-pre-line leading-snug" id="cetakPerilakuBaik">-</p>
+              </div>
+              <div>
+                <p class="font-bold text-rose-800">✕ Perilaku Kurang Baik:</p>
+                <p class="text-slate-700 whitespace-pre-line leading-snug" id="cetakPerilakuKurangBaik">-</p>
+              </div>
+            </div>
+
+            <!-- Pembayaran & Jadwal -->
+            <div class="border-t border-slate-200 pt-2 space-y-1 text-[11px]">
               <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Total Bayar:</span>
-                <span class="font-bold text-right" id="cetakTotal">-</span>
+                <span class="text-slate-500 shrink-0">Total Pembayaran:</span>
+                <span class="font-bold text-right" id="cetakTotal">Rp 0</span>
               </div>
               <div class="flex justify-between gap-2">
-                <span class="text-slate-500 shrink-0">Jadwal:</span>
+                <span class="text-slate-500 shrink-0">Jadwal Kunjungan:</span>
                 <span class="font-semibold text-right text-blue-900" id="cetakJadwal">-</span>
               </div>
-              <div class="flex justify-between gap-2 pt-1 border-t border-slate-200">
-                <span class="text-slate-500 shrink-0">Status:</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-500 shrink-0">Status Pembayaran:</span>
                 <span class="font-black text-right" id="cetakStatusBadge">BELUM LUNAS</span>
               </div>
             </div>
 
-            <div class="mt-3 pt-2 border-t border-slate-200 text-[10px] text-slate-500 text-center leading-tight">
-              *Sah bila status LUNAS. Hadiah disiapkan pendaftar &amp; diserahkan H-5.
+            <div class="pt-2 border-t border-slate-200 text-[10px] text-slate-500 text-center leading-tight">
+              *Sah bila status LUNAS. Hadiah disiapkan orang tua/wali &amp; diserahkan maks. H-5.
             </div>
           </div>
 
@@ -294,7 +331,27 @@
   </div>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwUdGYHos5VotjO1q2vEu8yNNiQtJSj4Olq2M4xIwWa6g8WAFIox0EPUsKaRSPhUE28zQ/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwbD2H4RIzqgo7vVzp3_fQZj5t_qVkhkFMfSuNJSPgR64htRIf8Al2eaeuCQp6IksGP9Q/exec";
+
+    const DAFTAR_PERILAKU_BAIK = [
+      "Rajin berdoa dan beribadah",
+      "Patuh kepada orang tua",
+      "Rajin belajar",
+      "Suka membantu orang tua",
+      "Sopan dan menghormati orang lain",
+      "Suka berbagi dan menolong teman",
+      "Rajin dan disiplin"
+    ];
+
+    const DAFTAR_PERILAKU_KURANG_BAIK = [
+      "Suka melawan orang tua",
+      "Suka berbohong",
+      "Suka marah dan mengamuk",
+      "Suka bertengkar dengan teman",
+      "Malas belajar",
+      "Tidak mau mendengarkan nasihat",
+      "Suka mengambil barang milik orang lain"
+    ];
 
     let pollingTimer = null;
     let activeQuery = localStorage.getItem("santa_reg_id") || "";
@@ -302,13 +359,122 @@
     let compressedBase64 = "";
     let compressedMime = "image/jpeg";
 
-    document.getElementById("jumlahPeserta").addEventListener("input", function() {
-      const jml = parseInt(this.value, 10) || 1;
-      const total = jml * 150000;
+    function buatTemplateAnak(index) {
+      const idx = index + 1;
+      const baikHtml = DAFTAR_PERILAKU_BAIK.map(item => `
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" name="baik_${index}" value="${item}" class="w-4 h-4 accent-emerald-700 rounded" />
+          <span>${item}</span>
+        </label>
+      `).join("");
+
+      const burukHtml = DAFTAR_PERILAKU_KURANG_BAIK.map(item => `
+        <label class="flex items-center gap-2 cursor-pointer">
+          <input type="checkbox" name="buruk_${index}" value="${item}" class="w-4 h-4 accent-rose-700 rounded" />
+          <span>${item}</span>
+        </label>
+      `).join("");
+
+      return `
+        <div class="blok-anak border-2 border-blue-900/20 bg-slate-50/70 rounded-2xl p-3.5 space-y-3" data-index="${index}">
+          <div class="bg-red-700 text-white text-xs font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg flex justify-between items-center">
+            <span>Data Anak ke-${idx}</span>
+            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Rp 150.000</span>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1 text-slate-700">Nama Lengkap Anak ke-${idx} *</label>
+            <input type="text" id="namaAnak_${index}" required placeholder="Nama lengkap anak ke-${idx}"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold mb-1.5 text-slate-700">Jenis Kelamin Anak ke-${idx} *</label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="flex items-center gap-2 bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-semibold cursor-pointer has-[:checked]:bg-blue-50 has-[:checked]:border-blue-800">
+                <input type="radio" name="jk_${index}" value="Laki-laki" required class="accent-blue-900 w-4 h-4" />
+                <span>Laki-laki</span>
+              </label>
+              <label class="flex items-center gap-2 bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-semibold cursor-pointer has-[:checked]:bg-blue-50 has-[:checked]:border-blue-800">
+                <input type="radio" name="jk_${index}" value="Perempuan" required class="accent-blue-900 w-4 h-4" />
+                <span>Perempuan</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-3">
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700">Tempat, Tanggal Lahir *</label>
+              <input type="text" id="ttl_${index}" required placeholder="Contoh: Jayapura, 12 Mei 2019"
+                class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold mb-1 text-slate-700">Usia Anak *</label>
+              <input type="text" id="usia_${index}" required placeholder="Contoh: 7 Tahun"
+                class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2.5 focus:ring-2 focus:ring-blue-800 outline-none" />
+            </div>
+          </div>
+
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-xl p-2.5 space-y-1.5">
+            <p class="text-[11px] font-extrabold text-emerald-900">✓ PERILAKU BAIK (Anak ke-${idx})</p>
+            <div class="space-y-1.5 text-xs text-slate-800">${baikHtml}</div>
+            <div class="pt-1">
+              <input type="text" id="baikLain_${index}" placeholder="Perilaku baik lainnya (opsional)..."
+                class="w-full bg-white border border-emerald-300 rounded-lg px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-emerald-600" />
+            </div>
+          </div>
+
+          <div class="bg-rose-50/80 border border-rose-200 rounded-xl p-2.5 space-y-1.5">
+            <p class="text-[11px] font-extrabold text-rose-900">✕ PERILAKU KURANG BAIK (Anak ke-${idx})</p>
+            <div class="space-y-1.5 text-xs text-slate-800">${burukHtml}</div>
+            <div class="pt-1">
+              <input type="text" id="burukLain_${index}" placeholder="Perilaku kurang baik lainnya (opsional)..."
+                class="w-full bg-white border border-rose-300 rounded-lg px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-rose-600" />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label class="block text-xs font-bold text-slate-700">Atribut PIT Hitam (Anak ke-${idx}) *</label>
+            <label class="flex items-center gap-2 bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-semibold cursor-pointer has-[:checked]:bg-blue-50 has-[:checked]:border-blue-800">
+              <input type="radio" name="pit_${index}" value="Menggunakan PIT hitam" required class="accent-blue-900 w-4 h-4" />
+              <span>Menggunakan PIT hitam</span>
+            </label>
+            <label class="flex items-center gap-2 bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-semibold cursor-pointer has-[:checked]:bg-blue-50 has-[:checked]:border-blue-800">
+              <input type="radio" name="pit_${index}" value="Tidak menggunakan PIT hitam" required class="accent-blue-900 w-4 h-4" />
+              <span>Tidak menggunakan PIT hitam</span>
+            </label>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBlokAnak(jumlahBaru) {
+      const container = document.getElementById("container-anak");
+      const saatIni = container.querySelectorAll(".blok-anak").length;
+
+      if (jumlahBaru > saatIni) {
+        for (let i = saatIni; i < jumlahBaru; i++) {
+          container.insertAdjacentHTML("beforeend", buatTemplateAnak(i));
+        }
+      } else if (jumlahBaru < saatIni) {
+        for (let i = saatIni - 1; i >= jumlahBaru; i--) {
+          container.children[i].remove();
+        }
+      }
+
+      const total = jumlahBaru * 150000;
       document.getElementById("estimasiHarga").innerText = "Rp " + total.toLocaleString("id-ID");
+    }
+
+    document.getElementById("jumlahAnak").addEventListener("change", function() {
+      const jml = Math.max(1, parseInt(this.value, 10) || 1);
+      renderBlokAnak(jml);
     });
 
-    // Kompres gambar sebelum diupload agar ringan
+    // Render awal 1 anak
+    renderBlokAnak(1);
+
+    // Kompres gambar bukti transfer
     document.getElementById("inputBukti").addEventListener("change", function(e) {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -347,12 +513,8 @@
     });
 
     async function kirimBuktiTransfer() {
-      if (!currentRegId) {
-        return alert("ID pendaftaran belum aktif.");
-      }
-      if (!compressedBase64) {
-        return alert("Pilih foto atau screenshot bukti transfer terlebih dahulu.");
-      }
+      if (!currentRegId) return alert("ID pendaftaran belum aktif.");
+      if (!compressedBase64) return alert("Pilih foto atau screenshot bukti transfer terlebih dahulu.");
 
       const btn = document.getElementById("btnUploadBukti");
       const info = document.getElementById("statusUploadBukti");
@@ -390,18 +552,64 @@
       }
     }
 
+    function ambilPerilakuAnak(index, prefix, lainId) {
+      const items = Array.from(document.querySelectorAll(`input[name="${prefix}_${index}"]:checked`))
+        .map(el => el.value);
+      const lain = document.getElementById(`${lainId}_${index}`).value.trim();
+      if (lain) items.push("Lainnya: " + lain);
+      return items.length > 0 ? items.join(", ") : "-";
+    }
+
     document.getElementById("santaForm").addEventListener("submit", async function(e) {
       e.preventDefault();
       const btn = document.getElementById("btnSubmit");
       btn.disabled = true;
-      btn.innerText = "Membuat Tagihan...";
+      btn.innerText = "Menyimpan Pendaftaran...";
+
+      const jumlahAnak = Math.max(1, parseInt(document.getElementById("jumlahAnak").value, 10) || 1);
+
+      const listNamaAnak = [];
+      const listJk = [];
+      const listTtl = [];
+      const listUsia = [];
+      const listBaik = [];
+      const listBuruk = [];
+      const listPit = [];
+
+      for (let i = 0; i < jumlahAnak; i++) {
+        const idx = i + 1;
+        const nama = document.getElementById(`namaAnak_${i}`).value.trim();
+        const jkEl = document.querySelector(`input[name="jk_${i}"]:checked`);
+        const ttl = document.getElementById(`ttl_${i}`).value.trim();
+        const usia = document.getElementById(`usia_${i}`).value.trim();
+        const pitEl = document.querySelector(`input[name="pit_${i}"]:checked`);
+
+        const jkVal = jkEl ? jkEl.value : "-";
+        const pitVal = pitEl ? pitEl.value : "-";
+        const baikVal = ambilPerilakuAnak(i, "baik", "baikLain");
+        const burukVal = ambilPerilakuAnak(i, "buruk", "burukLain");
+
+        listNamaAnak.push(jumlahAnak > 1 ? `${idx}. ${nama}` : nama);
+        listJk.push(jumlahAnak > 1 ? `${idx}. ${nama} (${jkVal})` : jkVal);
+        listTtl.push(jumlahAnak > 1 ? `${idx}. ${nama}: ${ttl}` : ttl);
+        listUsia.push(jumlahAnak > 1 ? `${idx}. ${nama}: ${usia}` : usia);
+        listBaik.push(jumlahAnak > 1 ? `${idx}. ${nama}: ${baikVal}` : baikVal);
+        listBuruk.push(jumlahAnak > 1 ? `${idx}. ${nama}: ${burukVal}` : burukVal);
+        listPit.push(jumlahAnak > 1 ? `${idx}. ${nama}: ${pitVal}` : pitVal);
+      }
 
       const payload = {
-        namaPendaftar: document.getElementById("namaPendaftar").value,
-        noWa: document.getElementById("noWa").value,
-        jumlahPeserta: document.getElementById("jumlahPeserta").value,
-        namaPeserta: document.getElementById("namaPeserta").value,
-        alamat: document.getElementById("alamat").value
+        jumlahAnak: jumlahAnak,
+        namaAnak: listNamaAnak.join(" | "),
+        jenisKelamin: listJk.join(" | "),
+        ttl: listTtl.join(" | "),
+        usiaAnak: listUsia.join(" | "),
+        alamat: document.getElementById("alamat").value.trim(),
+        namaOrangTua: document.getElementById("namaOrangTua").value.trim(),
+        noWa: document.getElementById("noWa").value.trim(),
+        perilakuBaik: listBaik.join(" | "),
+        perilakuKurangBaik: listBuruk.join(" | "),
+        atributPit: listPit.join(" | ")
       };
 
       try {
@@ -424,7 +632,7 @@
         alert("Terjadi gangguan koneksi. Pastikan URL Apps Script sudah benar.");
       } finally {
         btn.disabled = false;
-        btn.innerText = "Buat Tagihan Pembayaran →";
+        btn.innerText = "Simpan & Buat Tagihan Pembayaran →";
       }
     });
 
@@ -487,6 +695,11 @@
       }
     }
 
+    function formatPipedList(teks) {
+      if (!teks) return "-";
+      return String(teks).split(" | ").join("\n");
+    }
+
     function renderKartu(data) {
       currentRegId = data.id;
       document.getElementById("kartu-pendaftaran").classList.remove("hidden");
@@ -494,8 +707,8 @@
       const nominalFormatted = "Rp " + angkaMurni.toLocaleString("id-ID");
 
       document.getElementById("tagihanId").innerText = data.id;
-      document.getElementById("tagihanPeserta").innerText = data.namaPeserta;
-      document.getElementById("tagihanPendaftar").innerText = data.namaPendaftar;
+      document.getElementById("tagihanPeserta").innerText = formatPipedList(data.namaAnak);
+      document.getElementById("tagihanPendaftar").innerText = data.namaOrangTua;
       document.getElementById("displayNominal").innerText = nominalFormatted;
       document.getElementById("btnSalinNominal").setAttribute("data-raw", String(angkaMurni));
 
@@ -506,18 +719,28 @@
       }
 
       document.getElementById("cetakId").innerText = data.id;
-      document.getElementById("cetakPeserta").innerText = data.namaPeserta;
-      document.getElementById("cetakPendaftar").innerText = data.namaPendaftar;
+      document.getElementById("cetakOrangTua").innerText = data.namaOrangTua;
       document.getElementById("cetakWa").innerText = data.noWa;
-      document.getElementById("cetakJumlah").innerText = data.jumlahPeserta + " Peserta";
       document.getElementById("cetakAlamat").innerText = data.alamat;
+
+      const ringkasanAnak = [
+        `Nama: ${formatPipedList(data.namaAnak)}`,
+        `Jenis Kelamin: ${formatPipedList(data.jenisKelamin)}`,
+        `TTL: ${formatPipedList(data.ttl)}`,
+        `Usia: ${formatPipedList(data.usiaAnak)}`
+      ].join("\n");
+
+      document.getElementById("cetakDaftarAnak").innerText = ringkasanAnak;
+      document.getElementById("cetakAtribut").innerText = formatPipedList(data.atributPit);
+      document.getElementById("cetakPerilakuBaik").innerText = formatPipedList(data.perilakuBaik);
+      document.getElementById("cetakPerilakuKurangBaik").innerText = formatPipedList(data.perilakuKurangBaik);
       document.getElementById("cetakTotal").innerText = nominalFormatted;
       document.getElementById("cetakJadwal").innerText = data.jadwal;
 
       const qrContainer = document.getElementById("qrcode");
       qrContainer.innerHTML = "";
       new QRCode(qrContainer, {
-        text: `${data.id}|${data.namaPeserta}|${data.paymentStatus}`,
+        text: `${data.id}|${data.namaOrangTua}|${data.paymentStatus}`,
         width: 56,
         height: 56
       });
