@@ -155,10 +155,8 @@
 
         <!-- Pencarian Manual -->
         <div class="bg-white rounded-2xl shadow-sm p-3.5 border border-slate-200 no-print">
-          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cek tagihan / upload bukti / cetak (isi ID dan No. WA):</label>
+          <label class="block text-xs font-semibold text-slate-600 mb-1.5">Cek tagihan / upload bukti / cetak (nomor HP / WA saat mendaftar):</label>
           <div class="flex gap-2">
-            <input type="text" id="inputCari" placeholder="KBK-001"
-              class="w-24 border border-slate-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-800" />
             <input type="tel" id="inputCariWa" placeholder="0812xxxx" aria-label="Nomor WhatsApp"
               class="flex-1 min-w-0 border border-slate-300 rounded-xl px-3 py-2 outline-none focus:ring-2 focus:ring-blue-800" />
             <button type="button" onclick="cariManual()"
@@ -223,14 +221,14 @@
 
               <div class="pt-2 border-t border-slate-100 space-y-1.5 bg-slate-50 p-2.5 rounded-lg">
                 <div class="flex justify-between items-center gap-2">
-                  <span class="break-all"><strong>Rek:</strong> <span id="noRekening" class="font-mono">000-000-0000 (Ganti No. Rek)</span></span>
-                  <button type="button" onclick="salinTeks('noRekening')"
+                  <span class="break-all"><strong>Rek:</strong> <span id="noRekening" class="font-mono">-</span></span>
+                  <button type="button" id="btnSalinRek" onclick="salinTeks('noRekening')"
                     class="text-[10px] bg-white border border-slate-200 hover:bg-slate-100 px-2 py-0.5 rounded font-semibold shrink-0">
                     Salin
                   </button>
                 </div>
-                <p><strong>Bank / A.N:</strong> Bank Papua — Panitia Santa Claus IKB Kanibararuko</p>
-                <p class="text-slate-500">WA: Lily (0812 8061 9258) / Grace (0813 4434 4899)</p>
+                <p><strong>Bank / A.N:</strong> <span id="bankRekening">-</span></p>
+                <p class="text-slate-500">Kontak: <span id="kontakPanitia">-</span></p>
               </div>
 
               <!-- UPLOAD FOTO BUKTI TRANSFER -->
@@ -374,7 +372,7 @@
     ];
 
     let pollingTimer = null;
-    let activeQuery = null; // { id, wa }
+    let activeQuery = null; // { wa }
     try { activeQuery = JSON.parse(localStorage.getItem("santa_reg")); } catch (e) {}
     let currentRegId = "";
     let currentWa = "";
@@ -668,7 +666,7 @@
         const result = await res.json();
 
         if (result.status === "success") {
-          activeQuery = { id: result.id, wa: payload.noWa };
+          activeQuery = { wa: payload.noWa };
           localStorage.setItem("santa_reg", JSON.stringify(activeQuery));
           e.target.reset();
           document.getElementById("container-anak").innerHTML = "";
@@ -714,10 +712,9 @@
     }
 
     function cariManual() {
-      const id = document.getElementById("inputCari").value.trim();
       const wa = document.getElementById("inputCariWa").value.trim();
-      if (!id || !wa) return alert("Isi ID Pendaftaran dan Nomor WhatsApp.");
-      activeQuery = { id, wa };
+      if (wa.replace(/[^0-9]/g, "").length < 9) return alert("Isi nomor HP / WhatsApp yang dipakai saat mendaftar.");
+      activeQuery = { wa };
       localStorage.setItem("santa_reg", JSON.stringify(activeQuery));
       mulaiAutoCek(activeQuery);
     }
@@ -751,7 +748,7 @@
 
     async function cekStatusServer(query) {
       try {
-        const res = await fetch(`${SCRIPT_URL}?q=${encodeURIComponent(query.id)}&wa=${encodeURIComponent(query.wa)}`);
+        const res = await fetch(`${SCRIPT_URL}?wa=${encodeURIComponent(query.wa)}`);
         const json = await res.json();
         if (query !== activeQuery) return; // jawaban pencarian lama diabaikan
 
@@ -764,7 +761,7 @@
           currentRegId = "";
           resetUploadBukti();
           document.getElementById("kartu-pendaftaran").classList.add("hidden");
-          tampilkanPesanCari("Data tidak ditemukan. Periksa ID dan nomor WhatsApp. Lupa ID? Hubungi panitia.");
+          tampilkanPesanCari("Data tidak ditemukan. Periksa nomor HP / WhatsApp Anda.");
         }
       } catch (e) {
         if (query !== activeQuery) return;
@@ -813,6 +810,11 @@
     }
 
     function renderKartu(data) {
+      const rek = data.rekening || {};
+      document.getElementById("noRekening").innerText = rek.nomor || "Belum diisi panitia";
+      document.getElementById("btnSalinRek").classList.toggle("hidden", !rek.nomor);
+      document.getElementById("bankRekening").innerText = [rek.bank, rek.atasNama].filter(Boolean).join(" — ") || "-";
+      document.getElementById("kontakPanitia").innerText = rek.kontak || "-";
       if (currentRegId !== data.id) resetUploadBukti();
       currentRegId = data.id;
       currentWa = data.noWa;
