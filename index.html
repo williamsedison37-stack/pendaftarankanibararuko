@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Formulir Pendaftaran Santa Claus Coming Home - IKB Kanibararuko</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -40,7 +40,7 @@
       <h1 class="text-xl font-extrabold mt-1 leading-snug">🎅 Santa Claus Coming Home</h1>
       <p class="text-xs italic text-blue-100 mt-0.5">"Merayakan Natal lebih dekat Bersama Keluarga"</p>
       <div class="mt-2.5 inline-block bg-white/15 px-3 py-1 rounded-full text-[11px] leading-tight">
-        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Tarif: <strong>Rp 100.000 / Anak</strong>
+        Kunjungan: <strong>4, 5 &amp; 6 Des 2026</strong> • Mulai <strong>Rp 100.000</strong>
       </div>
     </header>
 
@@ -62,7 +62,7 @@
       <section id="view-form" class="bg-white rounded-2xl shadow-md p-4 border border-slate-200">
         <div class="bg-amber-50 border-l-4 border-amber-500 p-3 rounded-r-lg mb-4 text-xs text-amber-900 space-y-1">
           <p class="font-bold">Informasi Biaya &amp; Ketentuan:</p>
-          <p>• Tarif: <strong>Rp 100.000 / Anak</strong> (nominal pas).</p>
+          <p>• Tarif (nominal pas): 1 anak <strong>Rp 100.000</strong>, 2 anak <strong>Rp 150.000</strong>, 3 anak <strong>Rp 250.000</strong>, 4 anak <strong>Rp 350.000</strong>, dan seterusnya bertambah Rp 100.000 per anak.</p>
           <p>• Fasilitas: Snack, Suvenir &amp; Foto Bersama Santa Claus.</p>
           <p>• Hadiah disiapkan orang tua &amp; diserahkan maks. <strong>H-5</strong>.</p>
         </div>
@@ -102,6 +102,11 @@
                 <option value="3">3 Anak </option>
                 <option value="4">4 Anak </option>
                 <option value="5">5 Anak </option>
+                <option value="6">6 Anak </option>
+                <option value="7">7 Anak </option>
+                <option value="8">8 Anak </option>
+                <option value="9">9 Anak </option>
+                <option value="10">10 Anak </option>
               </select>
             </div>
           </div>
@@ -159,6 +164,7 @@
               Cek
             </button>
           </div>
+          <p id="pesanCari" role="status" class="hidden text-[11px] text-red-600 mt-2"></p>
         </div>
 
         <!-- KARTU TAGIHAN & BUKTI CETAK -->
@@ -376,17 +382,11 @@
       const jml = Math.max(1, parseInt(jumlahAnak, 10) || 1);
       const subtotal = hargaPerAnak * jml;
 
-      let persenDiskon = 0;
-      if (jml === 2) {
-        persenDiskon = 25;
-      } else if (jml > 2) {
-        persenDiskon = 15;
-      }
-
-      const potongan = Math.round((subtotal * persenDiskon) / 100);
+      // 1 anak Rp 100.000; 2 anak ke atas mendapat potongan tetap Rp 50.000
+      const potongan = jml >= 2 ? 50000 : 0;
       const total = subtotal - potongan;
 
-      return { jml, subtotal, persenDiskon, potongan, total };
+      return { jml, subtotal, potongan, total };
     }
 
     function updateRingkasanHarga(jumlahAnak) {
@@ -395,9 +395,9 @@
       document.getElementById("estimasiHarga").innerText = "Rp " + info.total.toLocaleString("id-ID");
 
       const barisDiskon = document.getElementById("barisDiskon");
-      if (info.persenDiskon > 0) {
+      if (info.potongan > 0) {
         barisDiskon.classList.remove("hidden");
-        document.getElementById("labelDiskon").innerText = `Diskon (${info.persenDiskon}%):`;
+        document.getElementById("labelDiskon").innerText = "Potongan:";
         document.getElementById("rincianDiskon").innerText = "-Rp " + info.potongan.toLocaleString("id-ID");
       } else {
         barisDiskon.classList.add("hidden");
@@ -424,7 +424,7 @@
         <div class="blok-anak border-2 border-blue-900/20 bg-slate-50/70 rounded-2xl p-3.5 space-y-3" data-index="${index}">
           <div class="bg-red-700 text-white text-xs font-extrabold uppercase tracking-wide px-3 py-1.5 rounded-lg flex justify-between items-center">
             <span>Data Anak ke-${idx}</span>
-            <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded">Tarif Rp 100.000</span>
+            
           </div>
 
           <div>
@@ -665,13 +665,15 @@
         if (result.status === "success") {
           activeQuery = result.id;
           localStorage.setItem("santa_reg_id", activeQuery);
+          e.target.reset();
+          document.getElementById("container-anak").innerHTML = "";
+          renderBlokAnak(1);
           switchTab("status");
-          mulaiAutoCek(activeQuery);
         } else {
           alert("Gagal menyimpan: " + result.message);
         }
       } catch (err) {
-        alert("Terjadi gangguan koneksi. Pastikan URL Apps Script sudah benar.");
+        alert("Koneksi bermasalah. Sebelum mengirim ulang, cek dulu di tab Tagihan & Cetak dengan nomor WhatsApp Anda.");
       } finally {
         btn.disabled = false;
         btn.innerText = "Simpan & Buat Tagihan Pembayaran →";
@@ -692,6 +694,7 @@
 
     function switchTab(tab) {
       if (tab === "form") {
+        hentikanAutoCek();
         document.getElementById("view-form").classList.remove("hidden");
         document.getElementById("view-status").classList.add("hidden");
         document.getElementById("tab-form").className = "py-2.5 px-2 text-xs font-bold rounded-lg bg-blue-900 text-white transition leading-tight";
@@ -713,27 +716,53 @@
       mulaiAutoCek(activeQuery);
     }
 
+    function hentikanAutoCek() {
+      clearInterval(pollingTimer);
+      pollingTimer = null;
+    }
+
     function mulaiAutoCek(query) {
-      if (pollingTimer) clearInterval(pollingTimer);
+      hentikanAutoCek();
+      tampilkanPesanCari("");
       cekStatusServer(query);
+      let sisa = 30; // 30 x 20 detik = 10 menit
       pollingTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (--sisa <= 0) {
+          hentikanAutoCek();
+          tampilkanPesanCari("Pengecekan otomatis berhenti. Tekan tab Tagihan & Cetak untuk memperbarui.");
+          return;
+        }
         cekStatusServer(query);
-      }, 7000);
+      }, 20000);
+    }
+
+    function tampilkanPesanCari(pesan) {
+      const el = document.getElementById("pesanCari");
+      el.innerText = pesan;
+      el.classList.toggle("hidden", !pesan);
     }
 
     async function cekStatusServer(query) {
       try {
         const res = await fetch(`${SCRIPT_URL}?q=${encodeURIComponent(query)}`);
         const json = await res.json();
+        if (query !== activeQuery) return; // jawaban pencarian lama diabaikan
 
         if (json.status === "found") {
+          tampilkanPesanCari("");
           renderKartu(json.data);
-          if (json.data.paymentStatus === "LUNAS" && pollingTimer) {
-            clearInterval(pollingTimer);
-          }
+          if (json.data.paymentStatus === "LUNAS") hentikanAutoCek();
+        } else {
+          hentikanAutoCek();
+          currentRegId = "";
+          resetUploadBukti();
+          document.getElementById("kartu-pendaftaran").classList.add("hidden");
+          tampilkanPesanCari("Data tidak ditemukan. Periksa kembali ID atau nomor WhatsApp.");
         }
       } catch (e) {
-        console.error("Polling error:", e);
+        if (query !== activeQuery) return;
+        tampilkanPesanCari("Belum bisa memuat data. Periksa koneksi internet Anda.");
       }
     }
 
@@ -759,10 +788,26 @@
     }
 
     function deteksiLabelDiskonDariTotal(jumlahAnak, totalTransfer) {
-      return "";
+      const info = hitungHargaDiskon(jumlahAnak);
+      return info.potongan && info.total === totalTransfer
+        ? "(sudah dipotong Rp " + info.potongan.toLocaleString("id-ID") + ")"
+        : "";
+    }
+
+    function resetUploadBukti() {
+      compressedBase64 = "";
+      document.getElementById("inputBukti").value = "";
+      const preview = document.getElementById("previewBukti");
+      preview.removeAttribute("src");
+      preview.classList.add("hidden");
+      const info = document.getElementById("statusUploadBukti");
+      info.innerText = "";
+      info.className = "text-[11px] text-slate-600 text-center";
+      document.getElementById("badgeMenunggu").innerText = "Menunggu Konfirm Panitia";
     }
 
     function renderKartu(data) {
+      if (currentRegId !== data.id) resetUploadBukti();
       currentRegId = data.id;
       document.getElementById("kartu-pendaftaran").classList.remove("hidden");
       const angkaMurni = Number(data.totalTransfer) || 0;
@@ -814,7 +859,7 @@
       const qrContainer = document.getElementById("qrcode");
       qrContainer.innerHTML = "";
       new QRCode(qrContainer, {
-        text: `${data.id}|${data.namaOrangTua}|${data.paymentStatus}`,
+        text: String(data.id),
         width: 56,
         height: 56
       });
